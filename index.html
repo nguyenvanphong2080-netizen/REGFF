@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Giao diện chức năng Free Fire</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+      min-height: 100vh;
+    }
+    h1 {
+      margin-bottom: 20px;
+      color: #ffa500;
+    }
+    .button {
+      background: #ff6600;
+      border: none;
+      padding: 15px 25px;
+      margin: 10px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 250px;
+      transition: background 0.3s;
+      box-shadow: 0 0 10px #ff6600aa;
+    }
+    .button:hover {
+      background: #e65c00;
+      box-shadow: 0 0 15px #e65c00cc;
+    }
+    #log {
+      margin-top: 25px;
+      background: #222;
+      padding: 15px;
+      border-radius: 8px;
+      width: 300px;
+      min-height: 80px;
+      font-size: 14px;
+      color: #ddd;
+      overflow-y: auto;
+      box-shadow: inset 0 0 10px #000;
+    }
+  </style>
+</head>
+<body>
+  <h1>Giao diện chức năng Free Fire</h1>
+
+  <button class="button" onclick="buffFPS()">BUFF FPS GAME</button>
+  <button class="button" onclick="tangNhay()">TĂNG NHẠY</button>
+  <button class="button" onclick="aimM1887()">AIM M1887</button>
+  <button class="button" onclick="moFreeFire()">MỞ FREE FIRE</button>
+
+  <div id="log">Kết quả sẽ hiển thị ở đây...</div>
+
+  <script>
+    const logEl = document.getElementById('log');
+
+    function buffFPS() {
+      log('Đang kích hoạt BUFF FPS GAME...');
+      // Giả lập hành động
+      setTimeout(() => {
+        log('BUFF FPS GAME đã được kích hoạt!');
+      }, 1000);
+    }
+
+    function tangNhay() {
+      log('Đang tăng nhạy...');
+      // Giả lập hành động
+      setTimeout(() => {
+        log('TĂNG NHẠY đã được kích hoạt!');
+      }, 1000);
+    }
+
+    function aimM1887() {
+      log('Đang bật AIM M1887...');
+      // Giả lập hành động
+      setTimeout(() => {
+        log('AIM M1887 đã được bật!');
+      }, 1000);
+    }
+
+    function moFreeFire() {
+      log('Đang mở Free Fire...');
+      // Vì không thể mở app game trực tiếp từ web nên sẽ mở trang web chính thức Free Fire
+      window.open('https://ff.garena.com/', '_blank');
+      log('Free Fire đã được mở trong tab mới!');
+    }
+
+    function log(message) {
+      const time = new Date().toLocaleTimeString();
+      logEl.innerHTML += `[${time}] ${message}<br>`;
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+  </script>
+</body>
+</html>
